@@ -9,7 +9,7 @@ import Team from "./components/pages/Team.jsx";
 import Trusted from "./components/pages/Trusted.jsx";
 import Experience from "./components/pages/Experience.jsx";
 import Contact from "./components/pages/Contact.jsx";
-import Testmonials from "./components/pages/Testmonials.jsx";
+//import Testmonials from "./components/pages/Testmonials.jsx";
 import SpiralLoader from "./components/pages/SpiralLoader.jsx";
 import Earth from "./components/pages/Earth.jsx";
 import FAQ from "./components/pages/FAQ.jsx";
@@ -20,7 +20,7 @@ function HomePage() {
     <>
       <Hero />
       <Features />
-      <Testmonials />
+      
       <FAQ />
       <Earth/>
     </>
