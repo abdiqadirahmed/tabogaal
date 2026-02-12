@@ -20,9 +20,9 @@ function HomePage() {
     <>
       <Hero />
       <Features />
-      <Gallery/>
+      <Gallery />
       <FAQ />
-      <Earth/>
+      <Earth />
     </>
   );
 }
