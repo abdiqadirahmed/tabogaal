@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 export default function SpiralLoader() {
   const dots = 8;
@@ -14,7 +14,7 @@ export default function SpiralLoader() {
         const y = radius * Math.sin(angle);
 
         return (
-          <motion.div
+          <Motion.div
             key={index}
             className="absolute h-3 w-3 rounded-full"
             style={{

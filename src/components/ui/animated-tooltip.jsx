@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "motion/react";
+import { motion as Motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "motion/react";
 
 export const AnimatedTooltip = ({ items }) => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
@@ -35,7 +35,7 @@ export const AnimatedTooltip = ({ items }) => {
           >
             <AnimatePresence>
               {isHovered && (
-                <motion.div
+                <Motion.div
                   initial={{ opacity: 0, y: 20, scale: 0.8 }}
                   animate={{ opacity: 1, y: -10, scale: 1.05 }}
                   exit={{ opacity: 0, y: 20, scale: 0.8 }}
@@ -50,11 +50,11 @@ export const AnimatedTooltip = ({ items }) => {
                     {item.name}
                   </div>
                   <div className="text-xs text-[#c8b4a0]">{item.designation}</div>
-                </motion.div>
+                </Motion.div>
               )}
             </AnimatePresence>
 
-            <motion.img
+            <Motion.img
               src={item.image}
               alt={item.name}
               height={100}

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Link } from "react-router-dom";
-import { Github, Linkedin, Twitter } from 'lucide-react';
+import { Mail } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -35,16 +35,20 @@ export default function Footer() {
             Empowering businesses with innovative digital solutions that drive growth and create lasting impact.
           </p>
 
-          {/* Social Icons */}
-          <div className="mt-4 flex gap-5 text-[#c8b4a0]">
-            <a href="#" aria-label="Twitter" className="hover:text-white transition">
-              <Twitter className="h-5 w-5" />
-            </a>
-            <a href="#" aria-label="GitHub" className="hover:text-white transition">
-              <Github className="h-5 w-5" />
-            </a>
-            <a href="#" aria-label="LinkedIn" className="hover:text-white transition">
-              <Linkedin className="h-5 w-5" />
+          {/* Quick Links */}
+          <div className="mt-4 flex flex-wrap items-center gap-5 text-sm text-[#c8b4a0]">
+            <Link to="/#mission" className="hover:text-white transition">
+              Mission &amp; Vision
+            </Link>
+            <Link to="/contact" className="hover:text-white transition">
+              Contact
+            </Link>
+            <a
+              href="mailto:info@tabogaal.com"
+              className="inline-flex items-center gap-1.5 hover:text-white transition"
+            >
+              <Mail className="h-4 w-4" />
+              info@tabogaal.com
             </a>
           </div>
         </div>

@@ -1,17 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from "react-router-dom";
 import { Menu, X, ChevronDown } from 'lucide-react';
 
 const navItems = [
   { name: 'Home', href: '/' },
   { name: 'Features', href: '/#features' },
-  { name: 'Pricing', href: '/#pricing' },
-  { name: 'About', href: '/#about' },
+  { name: 'Gallery', href: '/#gallery' },
+  { name: 'FAQ', href: '/#faq' },
+  { name: 'About', href: '/#mission' },
 ];
 
 export default function NavbarModern() {
   const [showNavbar, setShowNavbar] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollYRef = useRef(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
 
@@ -19,18 +20,18 @@ export default function NavbarModern() {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      if (currentScrollY > lastScrollY && currentScrollY > 150) {
+      if (currentScrollY > lastScrollYRef.current && currentScrollY > 150) {
         setShowNavbar(false);
-      } else if (currentScrollY < 100) {
+      } else if (currentScrollY < 100 || currentScrollY < lastScrollYRef.current) {
         setShowNavbar(true);
       }
 
-      setLastScrollY(currentScrollY);
+      lastScrollYRef.current = currentScrollY;
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   return (
     <header

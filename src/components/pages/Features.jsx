@@ -1,162 +1,194 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Rocket, Code, Paintbrush } from 'lucide-react';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
+import { Code2, Smartphone, Globe, ShieldCheck, Headphones, ArrowUpRight } from 'lucide-react';
 
-const features = [
+const services = [
   {
-    step: 'Step 1',
-    title: 'Build Faster',
+    code: '01',
+    category: 'Software Engineering',
+    title: 'Software Development',
     content:
-      'Create your MVP in record time with our pre-built blocks and components.',
-    icon: Rocket,
+      'Re-engineering legacy systems and building custom software for higher performance, modern interfaces, and intuitive usability.',
+    icon: Code2,
     image:
-      'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=2070&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop',
   },
   {
-    step: 'Step 2',
-    title: 'Customize Easily',
+    code: '02',
+    category: 'Mobile Solutions',
+    title: 'Mobile App Development',
     content:
-      'Tailor every component to your needs with our intuitive design system and flexible architecture.',
-    icon: Paintbrush,
+      'Building fast, thoughtfully crafted mobile applications that deliver seamless convenience and reliability on every device.',
+    icon: Smartphone,
     image:
-      'https://images.unsplash.com/photo-1618761714954-0b8cd0026356?q=80&w=2070&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=2070&auto=format&fit=crop',
   },
   {
-    step: 'Step 3',
-    title: 'Deploy Confidently',
+    code: '03',
+    category: 'Web Platforms',
+    title: 'Web Design & Development',
     content:
-      'Launch your product with confidence using our optimized, responsive, and accessible components.',
-    icon: Code,
+      'Creating responsive, conversion-focused websites and web applications tailored to your users and business goals.',
+    icon: Globe,
     image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=2070&auto=format&fit=crop',
   },
   {
-    step: 'Step 4',
-    title: 'Add Yours!',
+    code: '04',
+    category: 'Infrastructure',
+    title: 'Network & Security',
     content:
-      'Contribute your own blocks and become part of the MVPBlocks community.',
-    icon: Code,
+      'Deploying scalable, hardened infrastructure to ensure reliable connectivity, resilience, and protected data exchange.',
+    icon: ShieldCheck,
     image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2070&auto=format&fit=crop',
+  },
+  {
+    code: '05',
+    category: 'Advisory & Care',
+    title: 'IT Consulting & Support',
+    content:
+      'Providing strategic technology guidance and rapid troubleshooting to keep your teams and operations running smoothly.',
+    icon: Headphones,
+    image:
+      'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop',
   },
 ];
 
 export default function FeatureSteps() {
-  const [currentFeature, setCurrentFeature] = useState(0);
-  const [progress, setProgress] = useState(0);
+  const [currentService, setCurrentService] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    if (isPaused) return undefined;
     const timer = setInterval(() => {
-      if (progress < 100) {
-        setProgress((prev) => prev + 100 / (4000 / 100));
-      } else {
-        setCurrentFeature((prev) => (prev + 1) % features.length);
-        setProgress(0);
-      }
-    }, 100);
+      setCurrentService((prev) => (prev + 1) % services.length);
+    }, 4500);
     return () => clearInterval(timer);
-  }, [progress]);
+  }, [isPaused]);
+
+  const active = services[currentService];
 
   return (
-    <section className="bg-black py-20 px-6 md:px-12 text-[#c8b4a0]">
+    <section
+      id="features"
+      className="relative bg-black py-24 px-6 md:px-12 text-[#c8b4a0]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
-        <div className="relative mx-auto mb-12 max-w-2xl sm:text-center">
-          <h2 className="text-3xl md:text-5xl font-light text-center text-[#e6e1d7]">
+        <div className="relative mx-auto mb-16 max-w-2xl text-center">
+          <span className="inline-block mb-3 rounded-full border border-[#6b5545]/40 bg-[#1a1d18] px-3.5 py-1 text-xs font-medium uppercase tracking-widest text-[#c8b4a0]">
+            Capabilities
+          </span>
+          <h2 className="text-3xl md:text-5xl font-light tracking-tight text-[#f8f7f5]">
             Our Expertise
           </h2>
-          <p className="text-center mt-3 text-[#c8b4a0]/80 text-lg">
-            Tab Ogaal helps you create, customize, and deploy your product faster than ever.
+          <p className="mt-4 text-[#c8b4a0]/85 text-base md:text-lg leading-relaxed">
+            End-to-end engineering, digital platforms, and resilient infrastructure built to move your business forward.
           </p>
         </div>
 
-        {/* Features Grid */}
-        <div className="flex flex-col gap-8 md:grid md:grid-cols-2 md:gap-12">
-          {/* Feature Steps */}
-          <div className="order-2 space-y-6 md:order-1">
-            {features.map((feature, index) => {
-              const Icon = feature.icon;
-              const isActive = index === currentFeature;
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-stretch">
+          {/* Service List */}
+          <div className="order-2 lg:order-1 lg:col-span-6 space-y-3.5">
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              const isActive = index === currentService;
 
               return (
-                <motion.div
-                  key={index}
-                  className="flex items-center gap-4 md:gap-6 p-4 rounded-lg border border-[#6b5545]/30 hover:bg-[#1a1d18]/50 transition-colors"
-                  initial={{ opacity: 0.3, x: -20 }}
-                  animate={{
-                    opacity: isActive ? 1 : 0.4,
-                    x: 0,
-                    scale: isActive ? 1.03 : 1,
-                  }}
-                  transition={{ duration: 0.5 }}
+                <button
+                  key={service.code}
+                  type="button"
+                  onClick={() => setCurrentService(index)}
+                  className={`group w-full text-left flex items-start gap-4 p-4 md:p-5 rounded-xl border transition-all duration-300 ${
+                    isActive
+                      ? 'border-[#c8b4a0]/60 bg-[#1a1d18] shadow-[0_8px_30px_-12px_rgba(200,180,160,0.22)]'
+                      : 'border-[#6b5545]/25 bg-[#111210]/70 opacity-75 hover:opacity-100 hover:border-[#6b5545]/50 hover:bg-[#1a1d18]/60'
+                  }`}
                 >
-                  <motion.div
-                    className={`flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-full border-2 shadow-md ${
+                  <div
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-all duration-300 ${
                       isActive
-                        ? 'border-[#c8b4a0] bg-[#1a1d18] shadow-[0_0_20px_#c8b4a0aa]'
-                        : 'border-[#6b5545] bg-[#1a1d18]'
+                        ? 'border-[#c8b4a0] bg-[#6b5545]/25 text-[#f8f7f5] shadow-[0_0_18px_rgba(200,180,160,0.25)]'
+                        : 'border-[#6b5545]/40 bg-[#1a1d18] text-[#c8b4a0]/75 group-hover:text-[#c8b4a0]'
                     }`}
-                    animate={{
-                      rotate: isActive ? [0, -10, 10, 0] : 0,
-                      scale: isActive ? [1, 1.1, 1] : 1,
-                    }}
-                    transition={{
-                      duration: 1.2,
-                      ease: 'easeInOut',
-                      repeat: isActive ? Infinity : 0,
-                      repeatDelay: 3,
-                    }}
                   >
-                    <Icon
-                      className={`h-6 w-6 ${
-                        isActive ? 'text-[#c8b4a0]' : 'text-[#6b5545]'
-                      }`}
-                    />
-                  </motion.div>
+                    <Icon className="h-5 w-5" />
+                  </div>
 
-                  <div className="flex-1">
-                    <h3 className="text-lg md:text-xl font-semibold text-white">
-                      {feature.title}
-                    </h3>
-                    <p className="text-[#c8b4a0] text-sm md:text-base">
-                      {feature.content}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-[11px] font-mono tracking-wider text-[#c8b4a0]/60">
+                          {service.code}
+                        </span>
+                        <h3
+                          className={`text-base md:text-lg font-semibold transition-colors ${
+                            isActive ? 'text-[#f8f7f5]' : 'text-[#e6e1d7]'
+                          }`}
+                        >
+                          {service.title}
+                        </h3>
+                      </div>
+                      <ArrowUpRight
+                        className={`h-4 w-4 shrink-0 transition-all duration-300 ${
+                          isActive
+                            ? 'text-[#c8b4a0] translate-x-0 opacity-100'
+                            : 'text-[#6b5545] -translate-x-1 opacity-0 group-hover:opacity-70 group-hover:translate-x-0'
+                        }`}
+                      />
+                    </div>
+                    <p className="mt-1.5 text-sm text-[#c8b4a0]/85 leading-relaxed">
+                      {service.content}
                     </p>
                   </div>
-                </motion.div>
+                </button>
               );
             })}
           </div>
 
-          {/* Feature Images */}
-          <div className="order-1 md:order-2 relative h-[250px] md:h-[350px] lg:h-[450px] rounded-xl overflow-hidden border border-[#6b5545]/30 shadow-[0_5px_30px_-15px_#6b554580]">
+          {/* Active Service Visual Showcase */}
+          <div className="order-1 lg:order-2 lg:col-span-6 relative min-h-[300px] md:min-h-[420px] lg:min-h-full rounded-2xl overflow-hidden border border-[#6b5545]/35 bg-[#111210] shadow-[0_12px_40px_-15px_rgba(107,85,69,0.45)]">
             <AnimatePresence mode="wait">
-              {features.map(
-                (feature, index) =>
-                  index === currentFeature && (
-                    <motion.div
-                      key={index}
-                      className="absolute inset-0 overflow-hidden rounded-xl"
-                      initial={{ y: 50, opacity: 0, rotateX: -10 }}
-                      animate={{ y: 0, opacity: 1, rotateX: 0 }}
-                      exit={{ y: -50, opacity: 0, rotateX: 10 }}
-                      transition={{ duration: 0.6, ease: 'easeInOut' }}
-                    >
-                      <img
-                        src={feature.image}
-                        alt={feature.title}
-                        className="h-full w-full object-cover transform transition-transform hover:scale-105"
-                      />
-                      <div className="absolute bottom-0 left-0 right-0 h-2/3 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                      <div className="absolute bottom-4 left-4 rounded-lg bg-black/60 p-2 backdrop-blur-sm">
-                        <span className="text-[#c8b4a0] text-xs font-medium">
-                          {feature.step}
-                        </span>
-                      </div>
-                    </motion.div>
-                  ),
-              )}
+              <Motion.div
+                key={active.code}
+                className="absolute inset-0 overflow-hidden"
+                initial={{ opacity: 0, scale: 1.03 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.45, ease: 'easeOut' }}
+              >
+                <img
+                  src={active.image}
+                  alt={active.title}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/15" />
+
+                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#c8b4a0]/30 bg-black/65 px-3 py-1 backdrop-blur-md">
+                    <span className="text-xs font-mono text-[#c8b4a0]">
+                      {active.code} / 0{services.length}
+                    </span>
+                    <span className="h-1 w-1 rounded-full bg-[#c8b4a0]/60" />
+                    <span className="text-xs font-medium text-[#e6e1d7]">
+                      {active.category}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-3 text-2xl md:text-3xl font-light text-[#f8f7f5]">
+                    {active.title}
+                  </h3>
+                  <p className="mt-2 max-w-lg text-sm md:text-base text-[#e6e1d7]/85 leading-relaxed">
+                    {active.content}
+                  </p>
+                </div>
+              </Motion.div>
             </AnimatePresence>
           </div>
         </div>

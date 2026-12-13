@@ -62,7 +62,7 @@ export default function FAQ() {
   };
 
   return (
-    <section className="bg-black text-[#c8b4a0] py-20 px-6 md:px-12">
+    <section id="faq" className="bg-black text-[#c8b4a0] py-20 px-6 md:px-12">
       <div className="max-w-4xl mx-auto">
         <h2 className="text-3xl md:text-5xl font-light mb-6 text-center text-[#e6e1d7]">
           Frequently Asked Questions

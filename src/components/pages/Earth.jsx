@@ -17,11 +17,13 @@ const Earth = ({
   glowColor = [0.42, 0.33, 0.27],
 }) => {
   const canvasRef = useRef(null);
+  const widthRef = useRef(0);
 
   useEffect(() => {
-    let width = 0;
+    if (!canvasRef.current) return;
+
     const onResize = () => {
-      if (canvasRef.current) width = canvasRef.current.offsetWidth;
+      if (canvasRef.current) widthRef.current = canvasRef.current.offsetWidth;
     };
     window.addEventListener("resize", onResize);
     onResize();
@@ -30,8 +32,8 @@ const Earth = ({
 
     const globe = createGlobe(canvasRef.current, {
       devicePixelRatio: 2,
-      width: width * 2,
-      height: width * 2,
+      width: widthRef.current * 2,
+      height: widthRef.current * 2,
       phi: 0,
       theta,
       dark,
@@ -47,6 +49,8 @@ const Earth = ({
       markers: [],
       onRender: (state) => {
         state.phi = phi;
+        state.width = widthRef.current * 2;
+        state.height = widthRef.current * 2;
         phi += 0.003;
       },
     });

@@ -6,43 +6,29 @@ const people = [
   {
     id: 1,
     name: "Abdiqadir Ahmed",
-    designation: "Software Engineer",
+    designation: "Founder & Software Engineer",
     image: "/heyy.png",
   },
   {
     id: 2,
-    name: "Robert Johnson",
-    designation: "Product Manager",
+    name: "Product Strategy",
+    designation: "Digital Acceleration",
     image:
       "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=800&q=60",
   },
   {
     id: 3,
-    name: "Jane Smith",
-    designation: "Data Scientist",
+    name: "Data & AI",
+    designation: "Intelligent Automation",
     image:
       "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=60",
   },
   {
     id: 4,
-    name: "Emily Davis",
-    designation: "UX Designer",
+    name: "Design Systems",
+    designation: "UI / UX Engineering",
     image:
       "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=60",
-  },
-  {
-    id: 5,
-    name: "Tyler Durden",
-    designation: "Soap Developer",
-    image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=3540&q=80",
-  },
-  {
-    id: 6,
-    name: "Dora",
-    designation: "The Explorer",
-    image:
-      "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?auto=format&fit=crop&w=3534&q=80",
   },
 ];
 
@@ -63,13 +49,15 @@ export default function MinimalHero() {
   const gradientRef = useRef(null);
 
   useEffect(() => {
-    const words = document.querySelectorAll(".word");
+    const words = Array.from(document.querySelectorAll(".word"));
+    const timeouts = [];
 
     words.forEach((word) => {
       const delay = parseInt(word.getAttribute("data-delay") || "0", 10);
-      setTimeout(() => {
+      const id = setTimeout(() => {
         word.style.animation = "word-appear 0.8s ease-out forwards";
       }, delay);
+      timeouts.push(id);
     });
 
     const gradient = gradientRef.current;
@@ -89,13 +77,16 @@ export default function MinimalHero() {
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("mouseleave", onMouseLeave);
 
+    const onWordEnter = (e) => {
+      e.currentTarget.style.textShadow = "0 0 20px rgba(200, 180, 160, 0.5)";
+    };
+    const onWordLeave = (e) => {
+      e.currentTarget.style.textShadow = "none";
+    };
+
     words.forEach((word) => {
-      word.addEventListener("mouseenter", () => {
-        word.style.textShadow = "0 0 20px rgba(200, 180, 160, 0.5)";
-      });
-      word.addEventListener("mouseleave", () => {
-        word.style.textShadow = "none";
-      });
+      word.addEventListener("mouseenter", onWordEnter);
+      word.addEventListener("mouseleave", onWordLeave);
     });
 
     function onClick(e) {
@@ -111,7 +102,8 @@ export default function MinimalHero() {
       ripple.style.pointerEvents = "none";
       ripple.style.animation = "pulse-glow 1s ease-out forwards";
       document.body.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 1000);
+      const id = setTimeout(() => ripple.remove(), 1000);
+      timeouts.push(id);
     }
 
     document.addEventListener("click", onClick);
@@ -122,9 +114,10 @@ export default function MinimalHero() {
       if (!scrolled) {
         scrolled = true;
         document.querySelectorAll(".floating-element").forEach((el, index) => {
-          setTimeout(() => {
+          const id = setTimeout(() => {
             el.style.animationPlayState = "running";
           }, index * 200);
+          timeouts.push(id);
         });
       }
     }
@@ -132,6 +125,11 @@ export default function MinimalHero() {
     window.addEventListener("scroll", onScroll);
 
     return () => {
+      timeouts.forEach(clearTimeout);
+      words.forEach((word) => {
+        word.removeEventListener("mouseenter", onWordEnter);
+        word.removeEventListener("mouseleave", onWordLeave);
+      });
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
       document.removeEventListener("click", onClick);
